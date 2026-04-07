@@ -1,0 +1,37 @@
+{
+  "environment": "WebShop (1000-item dataset)",
+  "test_episodes": 200,
+  "max_steps": 15,
+  "models": {
+    "raw_llama3.1_8b_instruct": {
+      "score": 0.2034,
+      "description": "Baseline, no fine-tuning"
+    },
+    "agent_r_ours": {
+      "score": 0.2316,
+      "delta": "+0.028 (+13.9%)",
+      "training": "LoRA r=64, 920 samples, 1 round, 3 epochs",
+      "training_loss": {"start": 1.0905, "end": 0.1163}
+    },
+    "agent_r_paper": {
+      "score": 0.6391,
+      "source": "Table 2, arXiv:2501.11425",
+      "training": "Full fine-tuning, ~5000 samples, 3 rounds"
+    }
+  },
+  "revision_behavior_analysis": {
+    "with_revision": {
+      "episodes": 58,
+      "percentage": "29.0%",
+      "avg_score": 0.059,
+      "zero_rate": "89.7%"
+    },
+    "without_revision": {
+      "episodes": 142,
+      "percentage": "71.0%",
+      "avg_score": 0.302,
+      "zero_rate": "56.2%"
+    },
+    "score_ratio": "5.1x"
+  }
+}

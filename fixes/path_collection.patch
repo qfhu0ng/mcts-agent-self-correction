@@ -1,0 +1,18 @@
+--- a/path_collection.py
++++ b/path_collection.py
+@@ -131,7 +131,7 @@
+     paired_paths = [
+         (leaf_paths[i], leaf_paths[j])
+         for i in range(len(leaf_paths))
+         for j in range(len(leaf_paths))
+-        if i != j and node_avg_value(leaf_paths[i][-1]) - node_avg_value(leaf_paths[j][-1]) > os.environ["BETA"]
++        if i != j and node_avg_value(leaf_paths[i][-1]) - node_avg_value(leaf_paths[j][-1]) > float(os.environ["BETA"])
+     ]
+
+@@ -199,7 +199,7 @@
+-            if float(high_path[-1].value) <= os.environ["ALPHA"]:
++            if float(high_path[-1].value) <= float(os.environ["ALPHA"]):
+
+@@ -216,7 +216,7 @@
+-        if float(high_path[-1].value) <= os.environ["ALPHA"]:
++        if float(high_path[-1].value) <= float(os.environ["ALPHA"]):
